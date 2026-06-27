@@ -1,0 +1,3 @@
+#!/bin/bash
+# $1 automatically catches the file path sent by the Android file manager
+nvim "$1"

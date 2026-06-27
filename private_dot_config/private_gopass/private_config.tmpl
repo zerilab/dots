@@ -1,0 +1,66 @@
+ # ==============================================================================
+# GOPASS CONFIGURATION
+# ~/.config/gopass/config.yaml
+# Stack: gopass · gpg · jj
+# ==============================================================================
+
+[core]
+	path = .local/share/gopass/stores/root
+	exportkeys = true
+	notifications = false
+	parsing = true
+	autoimport = true
+
+[recipients]
+	hash = "{{ .user.gpg_key }}"
+
+[generate]
+	autoclip = false
+	length = 32
+	symbols = true
+	generator = cryptic
+
+[clip]
+	timeout = 45
+	persist = false
+
+[show]
+	safecontent = true
+	qrcode = false
+
+[edit]
+	editor = nvim
+
+[git]
+	autosync = false
+	autocommit = false
+
+[gpg]
+	backend = gpgcli
+	binary = /usr/bin/gpg
+	args = ["--quiet", "--no-tty", "--batch", "--use-agent", "--armor"]
+	findkeys = true
+	listkeys = true
+
+[mounts]
+	path = .local/share/gopass/stores/root
+
+[pwgen]
+  xkcd_lang     = "en"
+  xkcd_sep      = "-"
+  xkcd_words    = 5
+
+[storage]
+	backend = fs
+
+[audit]
+	hibp = true
+	concurrency = 8
+  min_length    = 16
+  min_entropy   = 56.0
+
+[update]
+	check = false
+
+[completion]
+	timeout = 10

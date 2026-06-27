@@ -1,0 +1,193 @@
+/* ===================================================================
+   ZERI PRODUCTION-GRADE WAYBAR SYSTEM STYLESHEET
+   Target Environment: Void Linux + Niri WM
+   Optimized: Pure GTK Compositor Layouts without Element Clipping
+   =================================================================== */
+
+/* ── Global Document Reset & Font Geometry ──────────────────────── */
+* {
+    font-family: "JetBrainsMono Nerd Font", "Roboto", "Helvetica", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+}
+
+/* ── Main Bar Container Pipeline ────────────────────────────────── */
+window#waybar {
+    background-color: rgba(17, 22, 25, 0.95); /* Deep Slate Base */
+    border-bottom: 2px solid #090C0E;          /* Dark Boundary Edge */
+    color: #FFFFFF;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ── Standalone Layout Groups (Preventing Container Squashing) ──── */
+#workspaces,
+#taskbar {
+    background-color: transparent; 
+    margin: 4px 4px;
+    padding: 0;
+}
+
+/* ── Global Core Module Geometry Definition ─────────────────────── */
+#clock,
+#battery,
+#cpu,
+#memory,
+#network,
+#pipewire,
+#bluetooth,
+#privacy,
+#idle_inhibitor,
+#custom,
+#image {
+    padding: 0 12px;
+    background-color: #090C0E; /* Recessed high-contrast pockets */
+    color: #A4B1B6;            /* Clean muted text */
+    margin: 4px 2px;
+    border-radius: 6px;
+    box-shadow: inset 0 -2px transparent;
+}
+
+#window {
+    margin: 0 6px;
+    background-color: transparent;
+    color: #FFFFFF;
+}
+
+/* ── Structural Layout Margin Overrides ─────────────────────────── */
+.modules-left widget:first-child #image {
+    margin-left: 0;
+}
+
+.modules-right widget:last-child #custom {
+    margin-right: 0;
+}
+
+/* ── Interactive Niri Workspace Engine ──────────────────────────── */
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background-color: #090C0E;
+    color: #579AA2; /* Primary Ocean Teal Accent */
+    box-shadow: none;
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button:hover {
+    background: rgba(87, 154, 162, 0.2); 
+    color: #FFFFFF;
+}
+
+#workspaces button.active {
+    background-color: #579AA2;
+    color: #090C0E;
+    box-shadow: inset 0 -2px #FFFFFF;
+}
+
+#workspaces button.urgent {
+    background-color: #CE6B7B; /* Alert Crimson */
+    color: #FFFFFF;
+}
+
+/* ── Taskbar (wlr/taskbar) Integration ──────────────────────────── */
+#taskbar button {
+    box-shadow: none;
+    background: #090C0E;
+    padding: 0 6px;
+    margin: 0 2px;
+    border-radius: 6px;
+}
+
+#taskbar button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#taskbar button.active {
+    background-color: rgba(87, 154, 162, 0.15);
+    box-shadow: inset 0 -2px #579AA2;
+}
+
+/* ── Peripheral & UI Utility Elements ───────────────────────────── */
+#image {
+    padding: 0 8px; /* Slightly tighter container for the branding logo */
+}
+
+#idle_inhibitor {
+    color: #A4B1B6;
+}
+
+#idle_inhibitor.activated {
+    background-color: #579AA2;
+    color: #090C0E;
+}
+
+#privacy {
+    color: #CE6B7B; /* Privacy indicators draw aggressive focus when active */
+    padding: 0 8px;
+}
+
+/* ── Audio, Comms, & Network Telemetry Blocks ───────────────────── */
+#pipewire {
+    color: #A4B1B6;
+}
+
+#pipewire.muted {
+    color: #CE6B7B;
+}
+
+#bluetooth {
+    color: #A4B1B6;
+}
+
+#bluetooth.connected {
+    color: #579AA2;
+}
+
+#network.disconnected {
+    color: #FFFFFF;
+    background-color: #CE6B7B; /* Direct red alert bar block */
+}
+
+/* ── System Battery Micro-Engine ───────────────────────────────── */
+#battery.charging, 
+#battery.plugged {
+    color: #579AA2; /* Switches completely over to Teal when safe */
+}
+
+/* Fixed: Explicit loop tracking prevents micro-stuttering on GTK */
+@keyframes blink {
+    from {
+        background-color: #090C0E;
+        color: #A4B1B6;
+    }
+    to {
+        background-color: #CE6B7B;
+        color: #FFFFFF;
+    }
+}
+
+#battery.critical:not(.charging) {
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(2); /* Instant crisp transitions */
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* ── Master Clock & Custom Elements ─────────────────────────────── */
+#clock {
+    color: #FFFFFF;
+    box-shadow: inset 0 -2px #579AA2; /* Distinct underline tracker */
+}
+
+#custom {
+    color: #579AA2; /* Custom terminal strings get the primary teal code accent */
+}
+

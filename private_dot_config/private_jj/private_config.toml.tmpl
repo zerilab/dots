@@ -1,0 +1,95 @@
+# vim:fileencoding=utf-8:ft=toml:foldmethod=marker
+"$schema" = "https://jj-vcs.github.io/jj/latest/config-schema.json"
+
+# ==============================================================================
+# 1. NEXT-GEN USER INTERFACE & COMPOSITION
+# ==============================================================================
+[ui]
+editor = "nvim"
+default-command = "log"
+merge-editor = "nvim"
+
+# Integrated the high-fidelity Difftastic AST structural diff engine
+diff-formatter = ["difft", "--color=always", "$left", "$right"]
+
+# Pristine, high-contrast 'bat' layout engine
+pager = ["bat", "--style=plain", "--paging=always", "--color=always"]
+
+# Hyper-clean structural terminal tree rendering
+graph.style = "curved"
+graph.color-by = "author"
+
+# Dynamically wraps long commit details to fit your terminal width flawlessly
+log-word-wrap = true
+
+# ==============================================================================
+# 2. FILE SYSTEM INTERFACES & PERFORMANCE CONSTRAINTS
+# ==============================================================================
+[fsmonitor]
+# Completely eliminates "Snapshotting..." cycles via direct kernel file event tracking
+backend = "watchman"
+
+[snapshot]
+# PREMIUM SAFETY LAYER: Prevents accidental tracking of huge binary blobs/build artifacts
+max-new-file-size = "10MiB"
+
+# ==============================================================================
+# 3. MODERN GIT INTEROPERABILITY WORKFLOWS
+# ==============================================================================
+[git]
+# Prevent accidental pushes of raw/un-reviewed stacked changes
+private-commits = "private()"
+
+# ==============================================================================
+# 4. REVSET ALIASES (Fixes the private() function bug)
+# ==============================================================================
+[revset-aliases]
+# Defines what qualifies as a private commit so your git block doesn't crash
+"private()" = "description(glob:'private:*')"
+# ==============================================================================
+# 5. CONFLICT RESOLUTION LAYER
+# ==============================================================================
+[merge-tools.nvim]
+program = "nvim"
+merge-args = ["-d", "$LOCAL", "$BASE", "$REMOTE", "$MERGED", "-c", "wincmd J"]
+
+# ==============================================================================
+# 6. DYNAMIC BRANCH METADATA TEMPLATES
+# ==============================================================================
+[templates]
+# Automated naming logic for stacked branch generation
+git_push_bookmark = '"hamad-saeed/" ++ change_id.short()'
+# High-visibility default history display layout
+log = "builtin_log_comfortable"
+
+# ==============================================================================
+# 7. AUTOMATED SYSTEM-WIDE FORMATTING ENGINE (`jj fix`)
+# ==============================================================================
+# Rust Architecture Core
+[fix.tools.rustfmt]
+command = ["rustfmt", "--emit", "stdout"]
+patterns = ["glob:'**/*.rs'"]
+
+# Python Ecosystem Execution (Via optimized ruff runtime)
+[fix.tools.ruff]
+command = ["uv", "run", "ruff", "format", "--stdin-filename=$path", "-"]
+patterns = ["glob:'**/*.py'"]
+
+# Web & Document Engineering Stack (JS/TS/JSON/Markdown/HTML)
+[fix.tools.prettier]
+command = ["npx", "prettier", "--stdin-filepath", "$path"]
+patterns = ["glob:'**/*.{js,ts,jsx,tsx,json,md,html}'"]
+
+# Strict Hierarchical Configurations
+[fix.tools.taplo]
+command = ["taplo", "format", "-"]
+patterns = ["glob:'**/*.toml'"]
+
+[user]
+name = "{{ .user.name }}"
+email = "{{ .user.email }}"
+
+[signing]
+sign-all = true
+backend = "gpg"
+key = "{{ .user.gpg_key }}"

@@ -1,0 +1,245 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+# ZERI CORE ELITE — PRODUCTION GRADE PRO KEYMAP SPEC (v26.5.7)
+# Bug-fixed: removed duplicate key bindings that silently overrode each other.
+# Filled in standard yazi binds that were missing.
+
+# ==============================================================================
+# 1. FILE LIST MANAGER LAYER [mgr]
+# ==============================================================================
+[mgr]
+keymap = [
+	# Core Navigation (Vim-Standard)
+	{ on = "j",          run = "arrow 1",          desc = "Move cursor down" },
+	{ on = "k",          run = "arrow -1",         desc = "Move cursor up" },
+	{ on = "<Down>",     run = "arrow 1",          desc = "Move cursor down (Fallback)" },
+	{ on = "<Up>",       run = "arrow -1",         desc = "Move cursor up (Fallback)" },
+	{ on = "h",          run = "leave",            desc = "Go back to parent directory" },
+	{ on = "l",          run = "enter",            desc = "Enter highlighted child directory" },
+	{ on = "<Left>",     run = "leave",            desc = "Go back to parent (Fallback)" },
+	{ on = "<Right>",    run = "enter",            desc = "Enter child directory (Fallback)" },
+
+	# High-Velocity Motion Dynamics
+	{ on = "<C-d>",      run = "arrow 50%",        desc = "Scroll down half a screen" },
+	{ on = "<C-u>",      run = "arrow -50%",       desc = "Scroll up half a screen" },
+	{ on = "<PageDown>", run = "arrow 100%",       desc = "Scroll down full page" },
+	{ on = "<PageUp>",   run = "arrow -100%",      desc = "Scroll up full page" },
+	{ on = [ "g", "g" ], run = "arrow top",        desc = "Jump directly to top file" },
+	{ on = "G",          run = "arrow bot",        desc = "Jump directly to bottom file" },
+	{ on = "H",          run = "back",             desc = "Navigate to previous history node" },
+	{ on = "L",          run = "forward",          desc = "Navigate forward in history node" },
+
+	# Visual Selection Architecture
+	{ on = "<Space>",    run = "toggle",           desc = "Toggle selection state for active node" },
+	{ on = "v",          run = "visual_mode",      desc = "Enter visual multi-selection mode" },
+	{ on = "V",          run = "visual_mode --unset", desc = "Enter visual multi-deselection mode" },
+	{ on = "<C-a>",      run = "toggle_all --state=on", desc = "Select all items in current workspace" },
+	{ on = "<C-r>",      run = "toggle_all",       desc = "Invert all current selection states" },
+
+	# File System Intermediary Operations (Yank, Cut, Paste)
+	{ on = "y",          run = "yank",             desc = "Yank selected files to buffer" },
+	{ on = "x",          run = "yank --cut",       desc = "Cut selected files to buffer" },
+	{ on = "p",          run = "paste",            desc = "Paste buffered files safely" },
+	{ on = "P",          run = "paste --force",    desc = "Paste buffered files (Overwrite conflicts)" },
+	{ on = "Y",          run = "unyank",           desc = "Clear current internal yank buffer" },
+	{ on = [ "y", "l" ], run = "link",             desc = "Create absolute symbolic link" },
+	{ on = [ "y", "L" ], run = "link --relative",  desc = "Create relative symbolic link" },
+
+	# Direct File Manipulation Engine
+	{ on = "a",          run = "create",           desc = "Create new file or folder (ends in /)" },
+	{ on = "A",          run = "create --dir",     desc = "Force directory-only node creation" },
+	{ on = "r",          run = "rename --cursor=before_ext", desc = "Rename node with cursor before extension" },
+	{ on = "R",          run = "rename --empty=all", desc = "Rename node with cleared input line" },
+	{ on = "d",          run = "remove",           desc = "Trash item safely" },
+	{ on = "D",          run = "remove --permanently", desc = "Permanently wipe file path out of storage" },
+
+	# Filtering, Targeting & Structural Views
+	{ on = "/",          run = "filter --smart",   desc = "Filter items inside active directory" },
+	{ on = "f",          run = "find --smart",     desc = "Incremental type-to-find targeting" },
+	{ on = "n",          run = "find_arrow",       desc = "Jump forward to next find target match" },
+	{ on = "N",          run = "find_arrow --previous", desc = "Jump backward to previous find match" },
+	{ on = "z",          run = "search_do --via=fd", desc = "Flatten subtree via fd engine" },
+	{ on = "Z",          run = "search --via=rg",  desc = "Grep string patterns using ripgrep" },
+	{ on = "<Esc>",      run = "escape --all",     desc = "Cancel active filter, search, or selection" },
+
+	# Structural Sorting Configuration Matrix
+	{ on = [ "s", "n" ], run = "sort natural",             desc = "Sort files naturally" },
+	{ on = [ "s", "s" ], run = "sort size",                desc = "Sort files by storage size" },
+	{ on = [ "s", "m" ], run = "sort mtime",               desc = "Sort files by modification time" },
+	{ on = [ "s", "e" ], run = "sort extension",           desc = "Sort files by extension type" },
+	{ on = [ "s", "r" ], run = "sort --reverse",           desc = "Toggle sorting direction vector" },
+	{ on = [ "s", "d" ], run = "sort --dir-first",         desc = "Toggle layout grouping folders first" },
+
+	# Dynamic Metadata Line Mode Switches
+	{ on = [ "m", "n" ], run = "linemode none",            desc = "Clear right metadata column" },
+	{ on = [ "m", "s" ], run = "linemode size",            desc = "Display element size bytes" },
+	{ on = [ "m", "p" ], run = "linemode permissions",     desc = "Display standard UNIX access permissions" },
+	{ on = [ "m", "m" ], run = "linemode mtime",           desc = "Display localized modification time" },
+
+	# System Clipboards Paths Capture
+	{ on = [ "c", "p" ], run = "copy path",                desc = "Copy absolute path to clipboard" },
+	{ on = [ "c", "d" ], run = "copy dirname",             desc = "Copy container directory path" },
+	{ on = [ "c", "n" ], run = "copy filename",            desc = "Copy simple filename text" },
+	{ on = [ "c", "f" ], run = "copy name_without_ext",    desc = "Copy filename without extension" },
+
+	# Multi-Tab Engineering Workspace Tabs
+	{ on = "t",          run = "tab_create --current",     desc = "Clone workspace context into a new tab" },
+	{ on = "W",          run = "tab_close",                desc = "Close active tab window" },
+	{ on = "1",          run = "tab_switch 0",             desc = "Switch straight to Tab 1" },
+	{ on = "2",          run = "tab_switch 1",             desc = "Switch straight to Tab 2" },
+	{ on = "3",          run = "tab_switch 2",             desc = "Switch straight to Tab 3" },
+	{ on = "4",          run = "tab_switch 3",             desc = "Switch straight to Tab 4" },
+	{ on = "[",          run = "tab_switch -1 --relative", desc = "Cycle viewport tab left" },
+	{ on = "]",          run = "tab_switch 1 --relative",  desc = "Cycle viewport tab right" },
+
+	# Execution Layer and Inter-Process Signals
+	{ on = "<Enter>",    run = "open",                     desc = "Launch element with predefined opener" },
+	{ on = "o",          run = "open --interactive",       desc = "Prompt choice selector overlay menu" },
+	{ on = ".",          run = "hidden toggle",             desc = "Toggle dotfile node visibility" },
+	{ on = "?",          run = "help",                      desc = "Show help overlay manual" },
+	{ on = "q",          run = "quit",                      desc = "Kill current runtime shell gracefully" },
+	{ on = "w",          run = "tasks show",                desc = "Expose global tasks layout pane" },
+	{ on = "i",          run = "spot",                      desc = "Toggle deep metadata inspector panel" },
+	{ on = "<C-c>",      run = "close",                     desc = "Close current tab, or quit if last tab" },
+	{ on = "~",          run = "plugin --sync mime-ext",    desc = "Reload mime/extension overrides" },
+	{ on = "T",          run = "plugin --sync toggle-pane",  desc = "Toggle preview pane visibility", optional = true },
+
+	# Interactive Terminal Shell Command Wrappers
+	{ on = ";",          run = "shell --interactive",      desc = "Execute standard background task script" },
+	{ on = ":",          run = "shell --block --interactive", desc = "Execute foreground interactive terminal task" },
+]
+
+# ==============================================================================
+# 2. TASK ENGINE MANAGER LAYER [tasks]
+# ==============================================================================
+[tasks]
+keymap = [
+	{ on = "j",       run = "arrow 1",             desc = "Highlight next background operation down" },
+	{ on = "k",       run = "arrow -1",            desc = "Highlight previous background operation up" },
+	{ on = "<Down>",  run = "arrow 1",             desc = "Highlight next task (Fallback)" },
+	{ on = "<Up>",    run = "arrow -1",            desc = "Highlight previous task (Fallback)" },
+	{ on = "<Enter>", run = "inspect",             desc = "Inspect error stdout trace lines safely" },
+	{ on = "x",       run = "cancel",              desc = "Terminate active background task job" },
+	{ on = "w",       run = "close",               desc = "Collapse task manager container view" },
+	{ on = "q",       run = "close",               desc = "Collapse task manager container view" },
+	{ on = "<Esc>",   run = "close",               desc = "Collapse task manager container view" },
+	{ on = "?",       run = "help",                desc = "Expose local contextual task manual" },
+]
+
+# ==============================================================================
+# 3. ADVANCED METADATA SPOTTER LAYER [spot]
+# ==============================================================================
+[spot]
+keymap = [
+	{ on = "j",      run = "arrow 1",              desc = "Scroll downstream inside inspection viewer" },
+	{ on = "k",      run = "arrow -1",             desc = "Scroll upstream inside inspection viewer" },
+	{ on = "<Down>", run = "arrow 1",              desc = "Scroll down inspector (Fallback)" },
+	{ on = "<Up>",   run = "arrow -1",             desc = "Scroll up inspector (Fallback)" },
+	{ on = "h",      run = "swipe -1",             desc = "Inspect previous item left in directory" },
+	{ on = "l",      run = "swipe 1",              desc = "Inspect next item right in directory" },
+	{ on = "y",      run = "copy cell",            desc = "Copy target text block cell content" },
+	{ on = "i",      run = "close",                desc = "Collapse structural inspection layer" },
+	{ on = "q",      run = "close",                desc = "Collapse structural inspection layer" },
+	{ on = "<Esc>",  run = "close",                desc = "Collapse structural inspection layer" },
+]
+
+# ==============================================================================
+# 4. INTERACTIVE SELECTION DIALOG LAYER [pick]
+# ==============================================================================
+[pick]
+keymap = [
+	{ on = "j",       run = "arrow 1",             desc = "Move highlight cursor row down" },
+	{ on = "k",       run = "arrow -1",            desc = "Move highlight cursor row up" },
+	{ on = "<Down>",  run = "arrow 1",             desc = "Move choice cursor down (Fallback)" },
+	{ on = "<Up>",    run = "arrow -1",            desc = "Move choice cursor up (Fallback)" },
+	{ on = "<Enter>", run = "close --submit",      desc = "Confirm execution payload index parameter" },
+	{ on = "q",       run = "close",               desc = "Abort menu prompt stack immediately" },
+	{ on = "<Esc>",   run = "close",               desc = "Abort menu prompt stack immediately" },
+]
+
+# ==============================================================================
+# 5. MODAL CHARACTER INPUT OVERLAY LAYER [input]
+# ==============================================================================
+[input]
+keymap = [
+	# Vim Modal Switching Primitives
+	{ on = "i",          run = "insert",           desc = "Switch execution state into Insert Mode" },
+	{ on = "a",          run = "insert --append",  desc = "Append character buffers past active cursor" },
+	{ on = "v",          run = "visual",           desc = "Activate visual string character highlight tracking" },
+	{ on = "<Esc>",      run = "escape",           desc = "Drop back cleanly into Normal Mode context" },
+
+	# Normal Mode Text Positioning Vectors
+	{ on = "h",          run = "move -1",          desc = "Shift cursor index left one character", for = "unix" },
+	{ on = "l",          run = "move 1",           desc = "Shift cursor index right one character", for = "unix" },
+	{ on = "w",          run = "forward",          desc = "Jump forward to starting boundary of word block" },
+	{ on = "e",          run = "forward --end-of-word", desc = "Jump forward to ending boundary of word block" },
+	{ on = "b",          run = "backward",         desc = "Jump backward to starting boundary of word block" },
+	{ on = "0",          run = "move bol",         desc = "Snap string cursor to absolute start of string line" },
+	{ on = "$",          run = "move eol",         desc = "Snap string cursor to absolute end of string line" },
+
+	# Normal Mode Text Alteration Actions
+	{ on = "x",          run = "delete",           desc = "Wipe out character currently positioned over cursor" },
+	{ on = "d",          run = "delete --cut",     desc = "Cut active highlighting context directly to clip register" },
+	{ on = "c",          run = "delete --insert",  desc = "Change targeting block, entering input mode" },
+	{ on = "y",          run = "yank",             desc = "Copy selected buffer segments to line clip" },
+	{ on = "p",          run = "paste",            desc = "Drop copied characters tracking directly behind cursor" },
+	{ on = "P",          run = "paste --before",   desc = "Drop copied characters tracking directly in front of cursor" },
+	{ on = "u",          run = "undo",             desc = "Roll back previous text modification instruction" },
+	{ on = "<C-r>",      run = "redo",             desc = "Replay text modification instruction" },
+
+	# Insert Mode In-Line Execution Hooks
+	{ on = "<Backspace>", run = "backspace",        desc = "Destructively wipe character behind input pointer", for = "unix" },
+	{ on = "<Delete>",    run = "backspace --under", desc = "Destructively wipe character beneath input pointer", for = "unix" },
+	{ on = "<C-u>",       run = "kill bol",         desc = "Purge text string completely from cursor back to BOL" },
+	{ on = "<C-k>",       run = "kill eol",         desc = "Purge text string completely from cursor forward to EOL" },
+	{ on = "<C-w>",       run = "kill backward",    desc = "Purge structural word node cleanly from text behind cursor" },
+
+	# Input Completion Submission Execution Paths
+	{ on = "<Enter>",     run = "close --submit",   desc = "Submit buffer trace, terminating prompt view" },
+]
+
+# ==============================================================================
+# 6. CRITICAL DESTRUCTIVE ACTION VERIFICATION LAYER [confirm]
+# ==============================================================================
+[confirm]
+keymap = [
+	{ on = "y",       run = "close --submit",      desc = "Approve execution path parameter explicitly" },
+	{ on = "Y",       run = "close --submit",      desc = "Approve execution path parameter explicitly" },
+	{ on = "n",       run = "close",               desc = "Refuse execution payload request safely" },
+	{ on = "N",       run = "close",               desc = "Refuse execution payload request safely" },
+	{ on = "j",       run = "arrow 1",             desc = "Shift prompt toggle button forward" },
+	{ on = "k",       run = "arrow -1",            desc = "Shift prompt toggle button backward" },
+	{ on = "<Down>",  run = "arrow 1",             desc = "Shift prompt target down (Fallback)" },
+	{ on = "<Up>",    run = "arrow -1",            desc = "Shift prompt target up (Fallback)" },
+	{ on = "<Enter>", run = "close --submit",      desc = "Execute validation targeting index" },
+	{ on = "<Esc>",   run = "close",               desc = "Abort destructive verification immediately" },
+]
+
+# ==============================================================================
+# 7. INLINE PATH COMPLETION SUGGESTION LAYER [cmp]
+# ==============================================================================
+[cmp]
+keymap = [
+	{ on = "<Tab>",     run = "arrow 1",             desc = "Highlight down to next system path match" },
+	{ on = "<BackTab>", run = "arrow -1",            desc = "Highlight up to previous system path match" },
+	{ on = "<C-n>",     run = "arrow 1",             desc = "Highlight down to next system path match (Fallback)" },
+	{ on = "<C-p>",     run = "arrow -1",            desc = "Highlight up to previous system path match (Fallback)" },
+	{ on = "<Enter>",   run = "close --submit",      desc = "Inject string prediction path segment" },
+	{ on = "<Esc>",     run = "close",               desc = "Close completion overlay panel cleanly" },
+]
+
+# ==============================================================================
+# 8. FLOATING DOCUMENTATION HELP MANUAL LAYER [help]
+# ==============================================================================
+[help]
+keymap = [
+	{ on = "j",       run = "arrow 1",             desc = "Scroll help entry target listing down" },
+	{ on = "k",       run = "arrow -1",            desc = "Scroll help entry target listing up" },
+	{ on = "<Down>",  run = "arrow 1",             desc = "Scroll help listing down (Fallback)" },
+	{ on = "<Up>",    run = "arrow -1",            desc = "Scroll help listing up (Fallback)" },
+	{ on = "<C-d>",   run = "arrow 50%",           desc = "Jump half page downstream on help manual" },
+	{ on = "<C-u>",   run = "arrow -50%",          desc = "Jump half page upstream on help manual" },
+	{ on = "/",       run = "filter",              desc = "Search string strings interactively inside manual lines" },
+	{ on = "q",       run = "close",               desc = "Collapse floating help context screen overlay" },
+	{ on = "<Esc>",   run = "escape",              desc = "Clear structural filters or exit manual instantly" },
+]
+

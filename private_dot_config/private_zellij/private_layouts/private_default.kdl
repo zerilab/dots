@@ -1,0 +1,38 @@
+// ~/.config/zellij/layouts/default.kdl
+// Elite Workspace Architecture
+// 100% Canvas Real Estate - Termux Adaptive Stacking Layout
+
+layout {
+    // Pure template structure: Only your code and terminals exist here
+    tab_template name="zeri_tab" {
+        children
+    }
+
+    // Tab 1: Development Stack (Maximized View)
+    // Inactive windows collapse into single-line headers. Focused element hits 100% full scale.
+    zeri_tab name="dev" focus=true {
+        pane stacked=true {
+            pane name="neovim" command="nvim" focus=true borderless=true
+            pane name="terminal" borderless=true
+        }
+    }
+
+    // Tab 2: Operations & High-Performance Monitoring
+    // Eliminates terminal line compression by stacking targets vertically
+    zeri_tab name="ops" {
+        pane stacked=true {
+            pane name="build" borderless=true
+            pane name="monitor" command="btm" borderless=true {
+                args "--color" "default" "--basic"
+            }
+        }
+    }
+
+    // Tab 3: Next-Gen Version Control (Jujutsu Integration)
+    zeri_tab name="vcs" {
+        pane name="jj log" command="jj" borderless=true {
+            args "log" "--color" "always"
+        }
+    }
+}
+

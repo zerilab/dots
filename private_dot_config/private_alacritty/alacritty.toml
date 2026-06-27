@@ -1,0 +1,164 @@
+# ==============================================================================
+# ALACRITTY CONFIGURATION — ZERI CORE ELITE EDITION (v1.1)
+# Optimized for Niri WM on Void Linux
+# Palette source of truth: ZERI CORE ELITE Canonical Palette (alette.md)
+# ==============================================================================
+
+[colors.primary]
+background = "#111619"        # bg
+foreground = "#D5DCE2"        # fg
+bright_foreground = "#EBF0F3" # fg_bright
+dim_foreground = "#8DA0A9"    # fg_muted
+
+[colors.normal]
+black   = "#58666D" # comment
+red     = "#CE6B7B"
+green   = "#5BA088"
+yellow  = "#BFA067"
+blue    = "#4C84BD"
+magenta = "#907CA3"
+cyan    = "#579AA2"
+white   = "#D5DCE2" # fg
+
+[colors.bright]
+black   = "#8DA0A9" # fg_muted
+red     = "#DC8391"
+green   = "#70B79E"
+yellow  = "#D2B57E"
+blue    = "#659CD3"
+magenta = "#A895BB"
+cyan    = "#6EB2BA"
+white   = "#EBF0F3" # fg_bright
+
+[colors.dim]
+# FIX: the previous dim row mixed roles inconsistently — dim.black was
+# bg_dim (a background role, not a black-text role) and dim.white was
+# fg_muted, which is *brighter* than colors.normal.white's intended
+# "dimmer" relationship. Per the palette doc, "dim" should just be a
+# darker step of the same accent (base hex), not a different semantic
+# role. Re-aligned so dim consistently uses base accent hexes, with
+# comment as dim-black (darkest neutral) and fg_muted as dim-white
+# (a step down from fg, not up).
+black   = "#58666D" # comment (darkest neutral, consistent with normal.black)
+red     = "#CE6B7B"
+green   = "#5BA088"
+yellow  = "#BFA067"
+blue    = "#4C84BD"
+magenta = "#907CA3"
+cyan    = "#579AA2"
+white   = "#8DA0A9" # fg_muted (a step down from fg, not up)
+
+[colors.cursor]
+cursor = "#659CD3" # bright blue focus
+text   = "#090C0E" # bg_dim — Rule 4: solid bg_dim foreground against accent bg
+
+[colors.vi_mode_cursor]
+cursor = "#A895BB" # bright purple mode indicator
+text   = "#090C0E" # bg_dim
+
+[colors.selection]
+background = "#659CD3" # solid blue selection
+text       = "#090C0E" # bg_dim — Rule 5: solid substitute, no alpha blend
+
+[colors.search.focused_match]
+background = "#70B79E" # bright green focus
+foreground = "#090C0E" # bg_dim
+
+[colors.search.matches]
+background = "#5BA088" # base green matches
+foreground = "#090C0E" # bg_dim
+
+[colors.hints.start]
+background = "#D2B57E" # bright gold hints
+foreground = "#090C0E" # bg_dim
+
+[colors.hints.end]
+background = "#BFA067" # base gold hints
+foreground = "#090C0E" # bg_dim
+
+[[colors.indexed_colors]]
+color = "#D2B57E"
+index = 16
+
+[[colors.indexed_colors]]
+color = "#A895BB"
+index = 17
+
+# ==============================================================================
+# PREMIUM TYPOGRAPHY & PERFORMANCE FEATURES
+# ==============================================================================
+
+[font]
+# Increased from 17.0 for better readability on a Niri tiled layout
+# at typical desktop viewing distance.
+size = 19.0
+
+[font.normal]
+family = "JetBrains Mono NL"
+# FIX: "SemiBold" and "ExtraBold" are not standard style names shipped
+# in JetBrains Mono NL's static font files. The font ships Regular,
+# Bold, Italic, and Bold Italic by default (the variable/extended
+# weight axis is a separate font file most distros, including Void's
+# font-jetbrains-mono package, do not install). Requesting an
+# unavailable style makes fontconfig silently substitute a fallback
+# font instead of just using a different weight of the one you asked
+# for — so text may render in the wrong typeface entirely. Using the
+# actually-shipped style names fixes this.
+style = "Regular"
+
+[font.bold]
+family = "JetBrains Mono NL"
+style = "Bold"
+
+[font.italic]
+family = "JetBrains Mono NL"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrains Mono NL"
+style = "Bold Italic"
+
+[scrolling]
+history = 100000
+multiplier = 3
+
+[window]
+opacity = 1.0
+# Niri looks premium when window borders are natively handled by the WM layout.
+# "None" removes Alacritty's default header/borders to prevent double-border bugs.
+decorations = "None"
+dynamic_title = true
+
+[window.dimensions]
+columns = 80
+lines = 25
+
+[window.padding]
+x = 12
+y = 12
+
+# ==============================================================================
+# ADDITIONAL STABILITY GEAR (Bug-Free Wayland / Void Additions)
+# ==============================================================================
+
+[cursor]
+style = { shape = "Block", blinking = "On" }
+blink_interval = 500
+
+[terminal]
+# FIX: "/bin/sh" is dash on Void, not an interactive shell — every new
+# Alacritty window/tab was silently launching dash with a login flag
+# instead of your actual interactive shell, regardless of what your
+# account's login shell is set to. Point this at the real shell, or
+# better, omit [terminal.shell] entirely so Alacritty uses $SHELL.
+shell = { program = "/bin/bash", args = ["-l"] }
+
+[env]
+# FIX: WINIT_UNIX_BACKEND=wayland does nothing on current Alacritty —
+# this variable only has an effect when set to "x11" (to force X11/
+# XWayland as a fallback). Wayland is already the default backend
+# when a Wayland compositor like Niri is detected, so this line was a
+# silent no-op dressed up as a Wayland-forcing fix. Removed; Niri's
+# native Wayland session handles backend selection automatically.
+TERM = "alacritty"
+

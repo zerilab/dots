@@ -1,0 +1,182 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+# ZERI CORE ELITE — SINGLE-PANE HYPER-FLUID WORKSPACE (v26.5.6-Adaptive)
+
+# ==============================================================================
+# 1. PURE SINGLE-PANE WORKSPACE ENGINE {{{
+# ==============================================================================
+[manager]
+# 100% screen width allocated to your active file stream. Hides parent/preview panes.
+ratio          = [0, 1, 0]
+sort_by        = "natural"
+sort_sensitive = false
+sort_reverse   = false
+sort_dir_first = true
+sort_translit  = false
+
+# Modern, high-density telemetry column layouts
+# TIP: Change to "none" if you want absolute maximum horizontal space for long filenames
+linemode     = "size"
+show_hidden  = true
+show_symlink = true
+scrolloff    = 8
+
+# Touchscreen mobile navigation & desktop mouse support
+mouse_events = ["click", "scroll"]
+# }}}
+
+# ==============================================================================
+# 2. OPTIMIZED ENGINE OVERHEAD {{{
+# ==============================================================================
+[preview]
+# Kept active for flat-view inline operations while bypassing vertical scroll lag
+wrap          = "yes"  
+tab_size      = 4
+max_width     = 1000
+max_height    = 1000
+image_delay   = 15     # Aggressive latency reduction for instantaneous navigation loops
+image_filter  = "triangle"
+image_quality = 60
+cache_dir     = ""
+
+ueberzug_scale  = 1.0
+ueberzug_offset = [0.0, 0.0, 0.0, 0.0]
+# }}}
+
+# ==============================================================================
+# 3. ENVIRONMENT INTELLIGENT OPENERS {{{
+# ==============================================================================
+[opener]
+edit = [
+        # Suspends Yazi cleanly to spawn your editor instantly in full screen
+        { run = '${EDITOR:-nvim} "$@"', block = true, for = "unix" }
+]
+play = [
+        # Lightweight media delivery pipelines (Works flawlessly on Arch and Termux-X11/mpv)
+        { run = 'mpv "$@"', orphan = true, for = "unix" }
+]
+open = [
+        # Smart platform fallback matrix: Arch Linux uses xdg-open, Termux uses termux-open
+        { run = 'xdg-open "$@"', desc = "Arch System Open", for = "linux" },
+        { run = 'termux-open "$@"', desc = "Android App Open", for = "unix" }
+]
+
+# ==============================================================================
+# 4. DISPATCH TARGET RULES MATRIX {{{
+# ==============================================================================
+[open]
+prepend_rules = [
+        { url = "*.json", use = "edit" },
+        { url = "*.md", use = "edit" },
+        { url = "*.toml", use = "edit" },
+        { url = "*.lua", use = "edit" },
+        { url = "*.sh", use = "edit" },
+        { url = "*.nu", use = "edit" },
+        { url = "*.html", use = [ "open", "edit" ] }
+]
+
+append_rules = [
+        { mime = "text/*", use = "edit" },
+        { mime = "video/*", use = "play" },
+        { mime = "audio/*", use = "play" },
+        { mime = "image/*", use = "open" },
+        { url = "*", use = "open" }
+]
+# }}}
+
+# ==============================================================================
+# 5. HARDWARE RESOURCE ALLOCATION TRACKER {{{
+# ==============================================================================
+[tasks]
+# Balanced process threads: 6 workers provides snappy Arch execution without thermal throttling Termux
+file_workers    = 6
+plugin_workers  = 4
+fetch_workers   = 2
+preload_workers = 4
+process_workers = 6
+bizarre_retry   = 3
+
+suppress_preload = false
+image_alloc      = 0
+image_bound      = [0, 0]
+# }}}
+
+# ==============================================================================
+# 6. EXTENDED STATUS TELEMETRY GRAPHICS {{{
+# ==============================================================================
+[status]
+# Premium visual separators that frame your single-pane list beautifully
+separator_open  = " ▊ "
+separator_close = ""
+show_percentage = true
+show_position   = true
+# }}}
+
+# ==============================================================================
+# 7. PLUGIN EXTENSIBILITY HOOKS {{{
+# ==============================================================================
+[plugin]
+prepend_previewers = [
+        { mime = "image/heic", run = "heic" },
+        { url = "*.raf", run = "raf" }
+]
+append_previewers = [
+        { url = "*", run = "code" }
+]
+prepend_preloaders = [
+        { mime = "image/heic", run = "heic" }
+]
+# }}}
+
+# ==============================================================================
+# 8. HIGH-DENSITY BALANCED INTERACTIVE OVERLAYS {{{
+# ==============================================================================
+[input]
+cursor_blink = true
+
+# Centered compact dialogs that pop up smoothly without hitting screen edges
+cd_origin = "top-center"
+cd_offset = [0, 1, 40, 3]
+
+create_origin = "top-center"
+create_offset = [0, 1, 40, 3]
+
+rename_origin = "top-center"
+rename_offset = [0, 1, 40, 3]
+
+filter_origin = "top-center"
+filter_offset = [0, 1, 40, 3]
+
+find_origin = "top-center"
+find_offset = [0, 1, 40, 3]
+
+search_origin = "top-center"
+search_offset = [0, 1, 40, 3]
+
+shell_origin = "top-center"
+shell_offset = [0, 1, 40, 3]
+
+[select]
+open_origin = "center"
+open_offset = [0, 0, 40, 10]
+
+[confirm]
+trash_origin     = "center"
+trash_offset     = [0, 0, 36, 8]
+delete_origin    = "center"
+delete_offset = [0, 0, 36, 8]
+overwrite_origin = "center"
+overwrite_offset = [0, 0, 36, 8]
+quit_origin      = "center"
+quit_offset      = [0, 0, 36, 8]
+
+[pick]
+open_origin = "center"
+open_offset = [0, 0, 40, 10]
+
+[which]
+sort_by        = "key"
+sort_sensitive = false
+sort_reverse   = false
+sort_translit  = false
+# }}}
+

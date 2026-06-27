@@ -1,0 +1,141 @@
+// -*- mode: jsonc -*-
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 6,
+  // ── Module Layout Adjustments ────────────────────────────────────
+  "modules-left": [
+    "image",
+    "niri/workspaces",
+    "wlr/taskbar"
+  ],
+  "modules-center": [
+    "niri/window"
+  ],
+  "modules-right": [
+    "idle_inhibitor",
+    "privacy",
+    "pipewire",
+    "pipewire/input",
+    "bluetooth",
+    "network",
+    "cpu",
+    "memory",
+    "battery",
+    "clock",
+    "custom"
+  ],
+  // ── Native Niri & Window Modules ────────────────────────────────
+  "niri/workspaces": {
+    "format": "{index}",
+    "format-active": "{index} ",
+    "clear-margin": true
+  },
+  "niri/window": {
+    "format": "{}",
+    "max-length": 50,
+    "separate-outputs": true
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 16,
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  // ── Utilities & System ──────────────────────────────────────────
+  "image": {
+    "path": "/path/to/your/logo.png", // Change this to your actual image path
+    "size": 16,
+    "signal": 4
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    }
+  },
+  "privacy": {
+    "icon-size": 14,
+    "icon-spacing": 4,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true
+      }
+    ]
+  },
+  "clock": {
+    "format": "{:%H:%M │ %Y-%m-%d}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+  // ── Audio & Communications ──────────────────────────────────────
+  "pipewire": {
+    "format": "{volume}% {icon}",
+    "format-muted": " Muted",
+    "format-icons": {
+      "headphone": "",
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "scroll-step": 1
+  },
+  "pipewire/input": {
+    "format": "{volume}% ",
+    "format-muted": " Muted",
+    "scroll-step": 1
+  },
+  "bluetooth": {
+    "format": " {status}",
+    "format-connected": " {num_connections}",
+    "tooltip-format": "{device_alias}",
+    "tooltip-format-connected": " {device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}"
+  },
+  "network": {
+    "format-wifi": "{essid} ",
+    "format-ethernet": "󰈀 Link",
+    "format-disconnected": "Disconnected ⚠",
+    "tooltip-format": "{ifname} via {gwaddr}"
+  },
+  // ── Core Hardware Telemetry ──────────────────────────────────────
+  "cpu": {
+    "format": "{usage}% ",
+    "interval": 2,
+    "tooltip": true
+  },
+  "memory": {
+    "format": "{}% ",
+    "interval": 5
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% ",
+    "format-plugged": "{capacity}% ",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  // ── Custom Command Pipeline ─────────────────────────────────────
+  "custom": {
+    "format": "{}",
+    "exec": "echo 'Hello World'", // Replace with your custom terminal script
+    "interval": 10
+  }
+}

@@ -1,0 +1,313 @@
+input {
+    keyboard {
+        xkb {
+            // layout "us"
+            // variant ""
+            // options "compose:ralt,ctrl:nocaps"
+        }
+
+        numlock
+        repeat-delay 250
+        repeat-rate 50
+    }
+
+    touchpad {
+        tap                 // Enables instant tap-to-click functionality
+        dwt                 // Disable-While-Typing eliminates accidental cursor jumps
+        natural-scroll      // Matches contemporary physical content panning
+        accel-speed 0.1
+        accel-profile "flat"
+        scroll-method "two-finger"
+        drag-lock
+    }
+
+    mouse {
+        accel-speed 0.0
+        accel-profile "flat"
+    }
+
+    warp-mouse-to-focus mode="center-xy"
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+
+layout {
+    gaps 12
+    center-focused-column "on-overflow"
+
+    preset-column-widths {
+        proportion 0.33333 // 1/3 Viewport Split
+        proportion 0.5     // Balanced Core Anchor
+        proportion 0.66667 // 2/3 Primary Focus
+    }
+
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        width 1
+        active-gradient from="#111619" to="#579AA2" angle=45
+        inactive-gradient from="#090C0E" to="#111619" angle=45 relative-to="workspace-view"
+    }
+
+    border {
+        on
+        width 1
+        urgent-color "#CE6B7B" // Direct Coral Crimson alert mapping
+        active-gradient from="#CE6B7B" to="#111619" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#090C0E" to="#111619" angle=45 relative-to="workspace-view"
+    }
+
+    tab-indicator {
+        place-within-column   // Forces window geometries to resize inside instead of clipping
+        hide-when-single-tab  // Eliminates visual clutter on non-tabbed containers
+        width 5
+        position "left"       // valid values: "left", "right", "top", "bottom"
+        gap 6
+        active-gradient from="#579AA2" to="#111619" angle=90
+        inactive-color "#090C0E"
+        urgent-color "#CE6B7B"
+    }
+
+    shadow {
+        on
+        draw-behind-window true
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#00000077" // Uniform Deep Ambient Occlusion
+    }
+
+    // ── Screen Margin Clearances (Waybar Integration) ───────────────
+    struts {
+        left 10
+        right 10
+        top 6
+        bottom 6
+    }
+}
+
+spawn-at-startup "dbus-update-activation-environment" "--all"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "pipewire"
+spawn-at-startup "wireplumber"
+spawn-at-startup "mako"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "swayidle"
+spawn-at-startup "waybar"
+spawn-at-startup "awww-daemon"
+spawn-sh-at-startup "sleep 0.5 && awww img ~/Pictures/Wallpapers/active_wallpaper.png --transition-type simple"
+
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+}
+
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+window-rule {
+    match app-id="firefox$" title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Dynamic Media Framework Placements (Sized for optimal media tracking layout)
+window-rule {
+    match app-id="^imv$"
+    match app-id="^mpv$"
+    open-floating true
+    default-column-width { proportion 0.66667; }
+}
+
+// Security Shielding Layer (Activated: Occludes sensitive views from streams/captures)
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    block-out-from "screen-capture"
+}
+
+// Workstation Workspace Design Aesthetics
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-window-cast-target=true
+    border {
+        active-gradient from="#CE6B7B" to="#111619" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.97
+}
+
+binds {
+    "Super+T" { spawn "alacritty"; }
+    "Super+D" hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    "Super+Alt+L" hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    "Super+Z" hotkey-overlay-title="Launch Terminal Multiplexer" { spawn "alacritty" "-e" "zellij"; }
+    "Super+P" hotkey-overlay-title="Passphrase Management Sync" {
+        spawn "alacritty" "-e" "sh" "-c" "gopass ls --flat | fuzzel --dmenu | xargs -r gopass show -c";
+    }
+
+    "Super+Alt+S" allow-when-locked=true { spawn-sh "pkill orca || exec orca"; }
+    "XF86AudioRaiseVolume" allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
+    "XF86AudioLowerVolume" allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    "XF86AudioMute"        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    "XF86AudioMicMute"     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    "XF86AudioPlay"        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    "XF86AudioStop"        allow-when-locked=true { spawn-sh "playerctl stop"; }
+    "XF86AudioPrev"        allow-when-locked=true { spawn-sh "playerctl previous"; }
+    "XF86AudioNext"        allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    "XF86MonBrightnessUp"   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    "XF86MonBrightnessDown" allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // ── Window Management & Global State Overlays ────────────────────
+    "Super+O" repeat=false { toggle-overview; }
+    "Super+Q" repeat=false { close-window; }
+
+    // ── Spatial Navigation (Pure Focus Tier) ─────────────────────────
+    "Super+H" { focus-column-left; }
+    "Super+J" { focus-window-down; }
+    "Super+K" { focus-window-up; }
+    "Super+L" { focus-column-right; }
+
+    "Super+Home" { focus-column-first; }
+    "Super+End"  { focus-column-last; }
+
+    // ── Local Layout Mutations (Displacement Tier) ───────────────────
+    "Super+Ctrl+H" { move-column-left; }
+    "Super+Ctrl+J" { move-window-down; }
+    "Super+Ctrl+K" { move-window-up; }
+    "Super+Ctrl+L" { move-column-right; }
+
+    "Super+Ctrl+Home" { move-column-to-first; }
+    "Super+Ctrl+End"  { move-column-to-last; }
+
+    // ── Hardware Boundary Controls (Multi-Monitor Tier) ──────────────
+    "Super+Shift+H" { focus-monitor-left; }
+    "Super+Shift+J" { focus-monitor-down; }
+    "Super+Shift+K" { focus-monitor-up; }
+    "Super+Shift+L" { focus-monitor-right; }
+
+    "Super+Shift+Ctrl+H" { move-column-to-monitor-left; }
+    "Super+Shift+Ctrl+J" { move-column-to-monitor-down; }
+    "Super+Shift+Ctrl+K" { move-column-to-monitor-up; }
+    "Super+Shift+Ctrl+L" { move-column-to-monitor-right; }
+
+    // ── Virtual Workspace Sheets (Vertical Layer Tier) ───────────────
+    "Super+U" { focus-workspace-down; }
+    "Super+I" { focus-workspace-up; }
+
+    "Super+Ctrl+U" { move-column-to-workspace-down; }
+    "Super+Ctrl+I" { move-column-to-workspace-up; }
+
+    "Super+Shift+U" { move-workspace-down; }
+    "Super+Shift+I" { move-workspace-up; }
+
+    "Super+Grave" { focus-workspace-previous; }
+
+    // ── Fluid Mouse-Wheel & Surface Scroll Routing ───────────────────
+    "Super+WheelScrollDown"      cooldown-ms=150 { focus-workspace-down; }
+    "Super+WheelScrollUp"        cooldown-ms=150 { focus-workspace-up; }
+    "Super+Ctrl+WheelScrollDown" cooldown-ms=150 { move-column-to-workspace-down; }
+    "Super+Ctrl+WheelScrollUp"   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    "Super+WheelScrollRight"      { focus-column-right; }
+    "Super+WheelScrollLeft"       { focus-column-left; }
+    "Super+Ctrl+WheelScrollRight" { move-column-right; }
+    "Super+Ctrl+WheelScrollLeft"  { move-column-left; }
+
+    "Super+Shift+WheelScrollDown"      { focus-column-right; }
+    "Super+Shift+WheelScrollUp"        { focus-column-left; }
+    "Super+Ctrl+Shift+WheelScrollDown" { move-column-right; }
+    "Super+Ctrl+Shift+WheelScrollUp"   { move-column-left; }
+
+    "Super+MouseMiddle" { close-window; }
+
+    // ── Discrete Index Workspace Routing ─────────────────────────────
+    "Super+1" { focus-workspace 1; }
+    "Super+2" { focus-workspace 2; }
+    "Super+3" { focus-workspace 3; }
+    "Super+4" { focus-workspace 4; }
+    "Super+5" { focus-workspace 5; }
+    "Super+6" { focus-workspace 6; }
+    "Super+7" { focus-workspace 7; }
+    "Super+8" { focus-workspace 8; }
+    "Super+9" { focus-workspace 9; }
+
+    "Super+Ctrl+1" { move-column-to-workspace 1; }
+    "Super+Ctrl+2" { move-column-to-workspace 2; }
+    "Super+Ctrl+3" { move-column-to-workspace 3; }
+    "Super+Ctrl+4" { move-column-to-workspace 4; }
+    "Super+Ctrl+5" { move-column-to-workspace 5; }
+    "Super+Ctrl+6" { move-column-to-workspace 6; }
+    "Super+Ctrl+7" { move-column-to-workspace 7; }
+    "Super+Ctrl+8" { move-column-to-workspace 8; }
+    "Super+Ctrl+9" { move-column-to-workspace 9; }
+
+    // ── Tree Container Controls ──────────────────────────────────────
+    "Super+BracketLeft"  { consume-or-expel-window-left; }
+    "Super+BracketRight" { consume-or-expel-window-right; }
+
+    "Super+Comma"  { consume-window-into-column; }
+    "Super+Period" { expel-window-from-column; }
+
+    // ── Dynamic Window & Column Resizing Architecture ────────────────
+    "Super+R"       { switch-preset-column-width; }
+    "Super+Shift+R" { switch-preset-column-width-back; }
+
+    "Super+Ctrl+Shift+R" { switch-preset-window-height; }
+    "Super+Ctrl+R"       { reset-window-height; }
+
+    // ── Window Geometry & Viewport Alterations ───────────────────────
+    "Super+F"       { maximize-column; }
+    "Super+Shift+F" { fullscreen-window; }
+    "Super+M"       { maximize-window-to-edges; }
+
+    "Super+Ctrl+F" { expand-column-to-available-width; }
+
+    "Super+C"      { center-column; }
+    "Super+Ctrl+C" { center-visible-columns; }
+
+    "Super+Minus" { set-column-width "-10%"; }
+    "Super+Equal" { set-column-width "+10%"; }
+
+    "Super+Shift+Minus" { set-window-height "-10%"; }
+    "Super+Shift+Equal" { set-window-height "+10%"; }
+
+    // ── Alternative Window Layout States (Floating & Tabbing) ────────
+    "Super+V"       { toggle-window-floating; }
+    "Super+Shift+V" { switch-focus-between-floating-and-tiling; }
+    "Super+W"       { toggle-column-tabbed-display; }
+
+    "Super+Shift+O" { toggle-window-rule-opacity; }
+
+    // ── System Capture & Desktop Utilities ───────────────────────────
+    "Print"      { screenshot; }
+    "Ctrl+Print" { screenshot-screen; }
+    "Alt+Print"  { screenshot-window; }
+
+    // Emergency Shortcut Inhibit Bypass
+    "Super+Escape" allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // ── Core Environment Termination & Power Management ──────────────
+    "Super+Shift+E"   { quit; }
+    "Ctrl+Alt+Delete" { quit; }
+    "Super+Shift+P"   { power-off-monitors; }
+
+    "Super+Shift+Slash" { show-hotkey-overlay; }
+}
+

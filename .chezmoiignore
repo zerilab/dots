@@ -1,0 +1,36 @@
+# Always ignored
+.chezmoiignore
+*.log
+README.md
+scripts
+.git
+.local/share/chezmoi
+.config/che;moi
+Templates
+
+# OS‑specific
+{{ if eq .chezmoi.os "android" }}
+   .config/niri
+   .config/fuzzel
+   .config/waybar
+   .config/alacritty
+   .config/gtk-3.0
+   .config/gtk-4.0
+   /etc/shells
+   .config/nautilus
+   .config/pulse
+{{ else if eq .chezmoi.os "linux" }}
+   .termux
+   bin
+{{ end }}
+
+# Build artifacts & caches
+**/.cache/**
+**/__pycache__/**
+**/node_modules/**
+**/.DS_Store
+**/*.swp
+
+# Shell histories & db files
+**/history.txt
+**history.sqlite3*
